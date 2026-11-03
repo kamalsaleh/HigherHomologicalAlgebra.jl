@@ -19,6 +19,7 @@ clear when [@JuliaRegistrator][JuliaRegistrator] must be triggered after a versi
 | [Bicomplexes](https://github.com/homalg-project/Bicomplexes.jl) | ![Bicomplexes release status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhomalg-project%2FReleaseStatusForJuliaPackages%2Fmain%2FHigherHomologicalAlgebra.jl%2FBicomplexes%2Frelease.json) |
 | [HomotopyCategories](https://github.com/homalg-project/HomotopyCategories.jl) | ![HomotopyCategories release status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhomalg-project%2FReleaseStatusForJuliaPackages%2Fmain%2FHigherHomologicalAlgebra.jl%2FHomotopyCategories%2Frelease.json) |
 | [DerivedCategories](https://github.com/homalg-project/DerivedCategories.jl) | ![DerivedCategories release status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhomalg-project%2FReleaseStatusForJuliaPackages%2Fmain%2FHigherHomologicalAlgebra.jl%2FDerivedCategories%2Frelease.json) |
+| [GradientBasedLearningForCAP](https://github.com/homalg-project/GradientBasedLearningForCAP.jl) | ![GradientBasedLearningForCAP release status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhomalg-project%2FReleaseStatusForJuliaPackages%2Fmain%2FHigherHomologicalAlgebra.jl%2FGradientBasedLearningForCAP%2Frelease.json) |
 
 The badge data is refreshed every hour by the [central release-status workflow][ReleaseStatusWorkflow]. To update the badges immediately, run that workflow manually.
 

@@ -45,3 +45,8 @@ echo "Pushed to HomotopyCategories.jl"
 git subtree split --prefix=DerivedCategories -b DerivedCategories-split
 git push git@github.com:${GITHUB_USER}/DerivedCategories.jl.git DerivedCategories-split:master
 echo "Pushed to DerivedCategories.jl"
+
+# GradientBasedLearningForCAP
+git subtree split --prefix=GradientBasedLearningForCAP -b GradientBasedLearningForCAP-split
+git push git@github.com:${GITHUB_USER}/GradientBasedLearningForCAP.jl.git GradientBasedLearningForCAP-split:master
+echo "Pushed to GradientBasedLearningForCAP.jl"

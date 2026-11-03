@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# GradientBasedLearningForCAP: Gradient Based Learning via Category Theory
+#
+# Implementations
+#
+
+
+##
+@InstallMethod( OneEpochUpdateLens,
+          [ IsMorphismInCategoryOfParametrisedMorphisms, IsFunction, IsDenseList, IsPosInt ],
+  
+  function ( parametrised_morphism, optimizer, training_examples, batch_size )
+    local Para, Smooth, nr_parameters, nr_training_examples, r, random_indices, cost, costs, Lenses, L, negative_learning_rate, get_per_epoch, put_per_epoch, epoch_lens;
+    
+    Para = CapCategory( parametrised_morphism );
+    Smooth = UnderlyingCategory( Para );
+    
+    if (IsEmpty( training_examples ))
+        Error( "the passed list 'training_examples' must contain at least one element!\n" );
+    end;
+    
+    nr_parameters = RankOfObject( UnderlyingObject( parametrised_morphism ) );
+    
+    if (RankOfObject( UnderlyingObject( Target( parametrised_morphism ) ) ) != 1)
+        Error( "the target of the parametrised_morphism morphism must be equal to 1!\n" );
+    end;
+    
+    nr_training_examples = Length( training_examples );
+    
+    if (batch_size > nr_training_examples)
+        Error( "the batch size must be smaller than the number of training examples!\n" );
+    end;
+    
+    r = RemInt( nr_training_examples, batch_size );
+    
+    if (r != 0)
+        
+        random_indices = Shuffle( (1):(nr_training_examples) )[(1):(batch_size - r)];
+        
+        Append( training_examples, training_examples[random_indices] );
+        
+        nr_training_examples = nr_training_examples + batch_size - r;
+        
+    end;
+    
+    parametrised_morphism = Batchify( parametrised_morphism, batch_size );
+    
+    cost = FlipParameterAndSource( parametrised_morphism );
+    
+    costs =
+      List( SplitDenseList( training_examples, batch_size ),
+        batch -> UnderlyingMorphism( ReparametriseMorphism( cost, Smooth.Constant( @Concatenation( batch ) ) ) ) );
+    
+    optimizer = optimizer( nr_parameters );
+    
+    Lenses = CapCategory( optimizer );
+    
+    L = ReverseDifferentialLensFunctor( Smooth, Lenses );
+    
+    costs = List( costs, cost -> ApplyFunctor( L, cost ) );
+    
+    # multiply gradients with -1 to let them direct toward the local minimum
+    negative_learning_rate =
+        MorphismConstructor( Lenses,
+          ObjectConstructor( Lenses, [ Smooth[1], Smooth[1] ] ),
+          [ Smooth.IdFunc( 1 ), Smooth.Constant( 1, [ -1 ] ) ],
+          ObjectConstructor( Lenses, [ Smooth[1], Smooth[0] ] ) );
+    
+    costs = List( costs, cost -> PreCompose( Lenses, optimizer, PreCompose( Lenses, cost, negative_learning_rate ) ) );
+    
+    get_per_epoch = PreCompose( UniversalMorphismIntoDirectProduct( Smooth, List( costs, cost -> GetMorphism( cost ) ) ), Smooth.Mean( nr_training_examples / batch_size ) );
+    
+    put_per_epoch = PreComposeList( Smooth, List( costs, cost -> PutMorphism( cost ) ) );
+    
+    epoch_lens =
+      MorphismConstructor( Lenses,
+        Source( optimizer ),
+        PairGAP( get_per_epoch, put_per_epoch ),
+        Target( negative_learning_rate ) );
+    
+    return epoch_lens;
+    
+end );
+
+##
+@InstallMethod( OneEpochUpdateLens,
+          [ IsMorphismInCategoryOfParametrisedMorphisms, IsFunction, IsString, IsPosInt ],
+  
+  function ( parametrised_morphism, optimizer, training_examples_path, batch_size )
+    local Para, Smooth, training_examples;
+    
+    Para = CapCategory( parametrised_morphism );
+    Smooth = UnderlyingCategory( Para );
+    
+    if (@not IsCategoryOfParametrisedMorphisms( Para ))
+        Error( "the passed morphism 'parametrised_morphism' must be a morphism in a category of parametrised morphisms!\n" );
+    end;
+    
+    if (RankOfObject( UnderlyingObject( Target( parametrised_morphism ) ) ) != 1)
+        Error( "the target of the parametrised_morphism morphism must be equal to 1!\n" );
+    end;
+    
+    if (@not IsExistingFile( training_examples_path ))
+        Error( "no file is found at ", training_examples_path, "!\n" );
+    end;
+    
+    training_examples = EvalString( IO_ReadUntilEOF( IO_File( training_examples_path ) ) );
+    
+    return OneEpochUpdateLens( parametrised_morphism, optimizer, training_examples, batch_size );
+    
+end );
+
+
+##
+@InstallMethod( Fit,
+          [ IsMorphismInCategoryOfLenses, IsPosInt, IsDenseList ],
+  
+  function( epoch_lens, n, w )
+    local verbose, MOD, get, put, get_source, get_target, put_source, put_target, l, l_n, str_i, l_i, spaces, loss, i;
+    
+    # get the option to print training progress
+    verbose = CAP_INTERNAL_RETURN_OPTION_OR_DEFAULT( "verbose", true );
+    
+    MOD = GradientBasedLearningForCAP.MOD;
+    
+    GradientBasedLearningForCAP.MOD = "train";
+    
+    get = GetMorphism( epoch_lens );
+    put = PutMorphism( epoch_lens );
+    
+    get_source = RankOfObject( Source( get ) );
+    get_target = RankOfObject( Target( get ) );
+    
+    put_source = RankOfObject( Source( put ) );
+    put_target = RankOfObject( Target( put ) );
+    
+    l = Length( w );
+    
+    if (!( get_source == l && get_target == 1 && put_source == l && put_target == l ))
+        Error( "the passed arguments are inconsistent!\n" );
+    end;
+    
+    l_n = Length( StringGAP( n ) );
+    
+    if (verbose)
+        Print( "Epoch ", JoinStringsWithSeparator( ListWithIdenticalEntries( l_n - 1, " " ), "" ), "0/", StringGAP( n ), " - loss == ", StringGAP( get( w )[1] ), "\n" );
+    end;
+    
+    for i in (1):(n)
+        
+        if (verbose)
+          
+          l_i = Length( StringGAP( i ) );
+          
+          spaces = JoinStringsWithSeparator( ListWithIdenticalEntries( l_n - l_i, " " ), "" );
+          
+        end;
+        
+        w = put( w );
+        
+        if (verbose)
+            
+            loss = get( w );
+            
+            Print( "Epoch ", spaces, StringGAP( i ), "/", StringGAP( n ), " - loss == ", StringGAP( loss[1] ), "\n" );
+            
+        end;
+        
+    end;
+    
+    GradientBasedLearningForCAP.MOD = MOD;
+    
+    return w;
+    
+end );

@@ -1,0 +1,43 @@
+name = "GradientBasedLearningForCAP"
+uuid = "d3e03501-c4d5-4cac-ae97-0e5d6b3577a1"
+authors = [
+	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
+]
+
+# Transpiled from GAP's GradientBasedLearningForCAP v2026.05-01
+version = "0.1.0"
+
+# Current dependencies of GAP's GradientBasedLearningForCAP v2026.05-01
+# NeededOtherPackages:
+#   GAPDoc >= 1.5
+#   CAP >= 2026.05-02
+#   MonoidalCategories >= 2025.12-01
+#   CartesianCategories >= 2025.12-01
+#   ToolsForCategoricalTowers >= 2026.04-01
+# SuggestedOtherPackages:
+#   ToolsForHigherHomologicalAlgebra >= 2026.04-01
+
+[deps]
+CAP = "d64df2ee-d2bb-46f4-8cbc-f03bb858f8cb"
+MonoidalCategories = "bfd98c86-782f-4b94-909f-74167f1eb613"
+CartesianCategories = "c5961c08-7b59-43f4-a15e-02b3e7c87ab8"
+ToolsForCategoricalTowers = "e2cf920d-0824-4cbb-97bb-0be40824f89f"
+
+[weakdeps]
+
+[extensions]
+
+[compat]
+
+CAP = "~0.8.18"
+MonoidalCategories = "~0.3.3"
+CartesianCategories = "~0.4.4"
+ToolsForCategoricalTowers = "~0.1.11"
+julia = "1.11"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[targets]
+test = ["Test", "Documenter"]

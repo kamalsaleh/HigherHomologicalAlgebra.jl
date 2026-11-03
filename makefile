@@ -5,6 +5,7 @@ install:
 		Pkg.develop(path = "Bicomplexes"); \
 		Pkg.develop(path = "HomotopyCategories"); \
 		Pkg.develop(path = "DerivedCategories"); \
+		Pkg.develop(path = "GradientBasedLearningForCAP"); \
 	'
 
 uninstall:
@@ -13,6 +14,7 @@ uninstall:
 	$(MAKE) -C Bicomplexes uninstall
 	$(MAKE) -C HomotopyCategories uninstall
 	$(MAKE) -C DerivedCategories uninstall
+	$(MAKE) -C GradientBasedLearningForCAP uninstall
 
 gen-basic:
 	$(MAKE) -C TriangulatedCategories gen-basic
@@ -20,6 +22,7 @@ gen-basic:
 	$(MAKE) -C Bicomplexes gen-basic
 	$(MAKE) -C HomotopyCategories gen-basic
 	$(MAKE) -C DerivedCategories gen-basic
+	$(MAKE) -C GradientBasedLearningForCAP gen-basic
 	$(MAKE) gen-root
 
 gen:
@@ -28,6 +31,7 @@ gen:
 	$(MAKE) -C Bicomplexes gen
 	$(MAKE) -C HomotopyCategories gen
 	$(MAKE) -C DerivedCategories gen
+	$(MAKE) -C GradientBasedLearningForCAP gen
 	$(MAKE) gen-root
 
 gen-root:
@@ -39,6 +43,7 @@ test:
 	$(MAKE) -C Bicomplexes test
 	$(MAKE) -C HomotopyCategories test
 	$(MAKE) -C DerivedCategories test
+	$(MAKE) -C GradientBasedLearningForCAP test
 
 execute-notebooks:
 	$(MAKE) -C TriangulatedCategories execute-notebooks
@@ -46,6 +51,7 @@ execute-notebooks:
 	$(MAKE) -C Bicomplexes execute-notebooks
 	$(MAKE) -C HomotopyCategories execute-notebooks
 	$(MAKE) -C DerivedCategories execute-notebooks
+	$(MAKE) -C GradientBasedLearningForCAP execute-notebooks
 
 test-notebooks:
 	$(MAKE) -C TriangulatedCategories test-notebooks
@@ -53,6 +59,7 @@ test-notebooks:
 	$(MAKE) -C Bicomplexes test-notebooks
 	$(MAKE) -C HomotopyCategories test-notebooks
 	$(MAKE) -C DerivedCategories test-notebooks
+	$(MAKE) -C GradientBasedLearningForCAP test-notebooks
 
 git-commit:
 	$(MAKE) -C TriangulatedCategories git-commit
@@ -60,6 +67,7 @@ git-commit:
 	$(MAKE) -C Bicomplexes git-commit
 	$(MAKE) -C HomotopyCategories git-commit
 	$(MAKE) -C DerivedCategories git-commit
+	$(MAKE) -C GradientBasedLearningForCAP git-commit
 
 update-subsplits:
 	./dev/manually_update_subsplits.sh
